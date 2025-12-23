@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management System</title>
+   <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg shadow-blue-200 shadow-lg">
+              <i class="fa-solid fa-user-shield text-white"></i>
+            </div>
+            <span class="text-xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-indigo-600 hidden md:block">
+              User Management System
+            </span>
+          </div>
+          <!-- button link page -->
+          <div class="hidden lg:flex items-center gap-1">
+            <a href="/index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium bg-blue-200">
+              <i class="fa-solid fa-house text-sm text-blue-500"></i>
+              <span>Home</span>
+            </a>
+            <a href="/teacher.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-users text-sm text-blue-500"></i>
+              <span>គ្រូបង្រៀន</span>
+            </a>
+            
+             <a href="/List_student.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-list-check text-sm text-blue-500"></i>
+               <span>បញ្ជីឈ្មោះសិស្ស</span>
+             </a>
+          </div>
+
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <div class="flex bg-gray-100 p-1 rounded-xl border border-gray-200">
+            <button onclick="changeTrak('all')" id="btn-all" class="trak-btn px-4 py-1.5 rounded-lg bg-white shadow-sm text-blue-600 font-bold text-xs transition-all duration-300">ទាំងអស់</button>
+            <button onclick="changeTrak('I-trak')" id="btn-itrak" class="trak-btn px-4 py-1.5 rounded-lg text-gray-500 font-medium text-xs transition-all duration-300">I-trak</button>
+            <button onclick="changeTrak('K-trak')" id="btn-ktrak" class="trak-btn px-4 py-1.5 rounded-lg text-gray-500 font-medium text-xs transition-all duration-300">K-trak</button>
+          </div>
+          
+          <div class="h-8 w-px bg-gray-200 mx-2"></div>
+          
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">បញ្ជីឈ្មោះអ្នកប្រើប្រាស់​</h2>
+       
+      </div>
+      
+      <div class="relative group">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fa-solid fa-magnifying-glass text-gray-400 group-focus-within:text-blue-500 transition-colors"></i>
+        </div>
+        <input id="searchInput" type="text" placeholder="ស្វែងរកតាម ID ឬ ឈ្មោះ..." 
+          class="block w-full md:w-80 pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none shadow-sm transition-all" />
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl shadow-gray-200/50 rounded-2xl overflow-hidden border border-gray-200">
+      <div class="table-container">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-blue-400 sticky top-0 z-10 border-b border-gray-200">
+            <tr>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ID</th>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ឈ្មោះ</th>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ភេទ</th>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">តួនាទី</th>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">អ៊ីមែល</th>
+              <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ប្រភេទ Trak</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody" class="divide-y divide-gray-100 bg-white">
+          </tbody>
+        </table>
+        
+        <div id="noData" class="hidden py-20 text-center">
+          <i class="fa-regular fa-face-frown text-5xl text-gray-300 mb-4"></i>
+          <p class="text-gray-500 font-medium">មិនមានទិន្នន័យដែលអ្នកស្វែងរកឡើយ!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const users = [
+      { id: '1001', name: {kh: 'ចាន់​ សុខណា', en: 'Chan Sokna'}, gender: {kh: 'ស្រី', en: 'Female'}, role: {kh: 'អ្នកគ្រប់គ្រង', en: 'Admin'}, email: 'sreymey@email.com', trak: 'I-trak' },
+      { id: '1002', name: {kh: 'ម៉ី ស្រីណា', en: 'Mey Sreyna'}, gender: {kh: 'ស្រី', en: 'Female'}, role: {kh: 'គ្រូបង្រៀន', en: 'Teacher'}, email: 'Na@email.com', trak: 'K-trak' },
+      { id: '1003', name: {kh: 'តី បុរី', en: 'Tey Borey'}, gender: {kh: 'ប្រុស', en: 'Male'}, role: {kh: 'ព្រឹទ្ធបុរស', en: 'Dean '}, email: 'rey@email.com', trak: 'I-trak' },
+      { id: '1004', name: {kh: 'ចាន់ តុលា', en: 'Chan Tola'}, gender: {kh: 'ប្រុស', en: 'Male'}, role: {kh: 'សិស្ស', en: 'Student'}, email: 'tola@email.com', trak: 'K-trak' },
+      { id: '1008', name: {kh: 'សុខ ម៉ាឡៃ', en: 'Sok Malay'}, gender: {kh: 'ស្រី', en: 'Female'}, role: {kh: 'គណនេយ្យ', en: 'Accountant'}, email: 'malay@email.com', trak: 'I-trak' }
+    ];
+
+    let currentTrak = 'all';
+    const tableBody = document.getElementById('userTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const noData = document.getElementById('noData');
+
+    function renderTable() {
+      const keyword = searchInput.value.toLowerCase().trim();
+      tableBody.innerHTML = '';
+
+      const filtered = users.filter(user => {
+        const matchesTrak = (currentTrak === 'all' || user.trak === currentTrak);
+        const matchesSearch = user.name.kh.includes(keyword) || 
+                              user.name.en.toLowerCase().includes(keyword) || 
+                              user.id.includes(keyword);
+        return matchesTrak && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        noData.classList.remove('hidden');
+      } else {
+        noData.classList.add('hidden');
+        filtered.forEach(user => {
+          const lang = (currentTrak === 'I-trak') ? 'en' : 'kh';
+          const trakBadge = user.trak === 'I-trak' 
+            ? 'bg-blue-100 text-blue-700 border-blue-100' 
+            : 'bg-orange-50 text-orange-700 border-orange-100';
+
+          const row = `
+            <tr class="hover:bg-blue-100 transition-all duration-200 ">
+              <td class="px-6 py-4 text-sm font-semibold text-gray-400">#${user.id}</td>
+              <td class="px-6 py-4">
+                <div class="text-sm font-bold text-gray-800">${user.name[lang]}</div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600">${user.gender[lang]}</td>
+              <td class="px-6 py-4">
+                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-md font-medium border border-gray-200">${user.role[lang]}</span>
+              </td>
+              <td class="px-6 py-4 text-sm text-blue-500 hover:underline cursor-pointer font-medium">${user.email}</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${trakBadge}">
+                  <span class="w-1.5 h-1.5 rounded-full mr-1.5 ${user.trak === 'I-trak' ? 'bg-blue-500' : 'bg-orange-500'}"></span>
+                  ${user.trak}
+                </span>
+              </td>
+            </tr>
+          `;
+          tableBody.innerHTML += row;
+        });
+      }
+    }
+
+    function changeTrak(trak) {
+      currentTrak = trak;
+      document.querySelectorAll('.trak-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'shadow-sm', 'text-blue-600', 'font-bold');
+        btn.classList.add('text-gray-500', 'font-medium');
+      });
+      const activeBtnId = trak === 'all' ? 'btn-all' : (trak === 'I-trak' ? 'btn-itrak' : 'btn-ktrak');
+      document.getElementById(activeBtnId).classList.add('bg-white', 'shadow-sm', 'text-blue-600', 'font-bold');
+      document.getElementById(activeBtnId).classList.remove('text-gray-500', 'font-medium');
+      renderTable();
+    }
+
+    searchInput.addEventListener('input', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>

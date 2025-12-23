@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The University of cambodia</title>
+    <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+     <!-- Chart.js -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <!-- Chart.js Data Labels Plugin -->
+      <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+</head>
+
+<body class="bg-gray-50 ">
+
+    <div class="bg-blue-100 lg:hidden border-b flex items-center justify-between px-4 h-16">
+        <h2 class="font-koulen text-blue-600">The University of Cambodia</h2>
+        <button id="openSidebar" class="text-blue-600 focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <div class="flex h-screen overflow-hidden ">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-blue-50 border-r border-gray-100 shadow-2xl transform -translate-x-full transition-all duration-300 ease-in-out lg:translate-x-0 flex flex-col">
+            <div class="p-6">
+                <div class="flex justify-end lg:hidden">
+                    <button id="closeSidebar" class="text-gray-400 hover:text-red-500">
+                        <i class="fa-solid fa-xmark text-2xl"></i>
+                    </button>
+                </div>
+                <div class="text-center">
+                    <img class="w-20 h-20 mx-auto mb-3 rounded-full shadow-md border-2 border-blue-50" src="/images/logoUC.png" alt="Logo">
+                    <h2 class="text-lg font-bold text-blue-600 leading-tight font-koulen">
+                        The University of Cambodia <i class="fa-solid fa-graduation-cap"></i>
+                    </h2>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-semibold">School Management</p>
+                </div>
+                <div class="mt-6 border-b border-gray-100"></div>
+            </div>
+            <nav class="flex-1 px-5 space-y-x overflow-y-auto pb-6 ">
+                <div class="bg-white rounded-xl border-2 border-blue-100 p-4 shadow-sm mb-6">
+                <a href="/index.html" class="flex items-center gap-3 p-3 text-sm font-medium text-blue-700 bg-gray-100 rounded-xl">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i> ផ្ទាំងគ្រប់គ្រង
+                </a>
+                <a href="/User.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-solid fa-user w-5 text-center text-blue-500 group-hover:text-white"></i> អ្នកប្រើប្រាស់
+                </a>
+                <a href="/teacher.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-solid fa-chalkboard-user w-5 text-center text-blue-500 group-hover:text-white"></i> គ្រូបង្រៀន
+                </a>
+                <a href="/List_student.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-blue-500 group-hover:text-white"></i> សិស្សានុសិស្ស
+                </a>
+                <a href="/colleges.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-solid fa-building-columns w-5 text-center text-blue-500 group-hover:text-white"></i> មហាវិទ្យាល័យ
+                </a>
+                <a href="/academic.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-regular fa-calendar-check w-5 text-center text-blue-500 group-hover:text-white"></i> ឆ្នាំសិក្សា
+                </a>
+                <a href="/Schedule.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-regular fa-calendar-days w-5 text-center text-blue-500 group-hover:text-white"></i> កាលវិភាគសិក្សា
+                </a>
+                <a href="Information.html" class="flex items-center gap-3 p-3 text-sm font-medium text-gray-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all group">
+                    <i class="fa-solid fa-circle-info w-5 text-center text-blue-500 group-hover:text-white"></i> ព័ត៌មានផ្សេងៗ
+                </a>
+                </div>
+            </nav>
+
+        </aside>
+
+        <div id="overlay" class="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 hidden transition-opacity lg:hidden"></div>
+
+ <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+ <header class="bg-blue-200 h-20 border-b border-blue-100 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30">
+    
+    <div class="flex-1 flex justify-center px-4"> 
+    <div class="relative w-full max-w-lg lg:max-w-2xl"> <div class="relative">
+            <input id="searchInput" type="text" placeholder="ស្វែងរកទីនេះ (room or class)..." 
+                class="w-full pl-10 pr-4 py-2.5 bg-blue-50/50 border border-blue-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm transition-all shadow-sm">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-blue-400 text-sm"></i>
+        </div>
+        
+        <div id="searchResult" class="absolute left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-2xl z-999 hidden max-h-80 overflow-y-auto">
+        </div>
+    </div>
+</div>
+
+    <div class="flex items-center gap-3 lg:gap-4">
+       
+        <div class="w-10 h-10 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center text-white font-bold shadow-md cursor-pointer">
+            A
+        </div>
+    </div>
+</header>
+   
+<!-- Main Content -->
+            <main class="flex-1 overflow-y-auto lg:ml-72 p-4 md:p-8 bg-gray-50/50">
+                <!-- Dashboard Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                    <h1 class="text-2xl font-bold text-gray-800">ស្ថិតិសរុបនៃប្រព័ន្ធគ្រប់គ្រងសាលា</h1>
+                    
+                    <a href="/add-student.html" class="flex items-center justify-center gap-3 px-6 py-3 bg-white border border-gray-200 text-sm font-medium text-gray-700 rounded-xl shadow-sm group hover:bg-green-500 hover:text-white hover:border-green-500 transition-all duration-300">
+                        <i class="fa-solid fa-user-plus text-green-500 hover:text-white "></i>
+                        <span>ចុះឈ្មោះសិស្សថ្មី</span>
+                    </a>
+                </div>
+
+                <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Student Count Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 overflow-hidden">
+                        <a href="All_students.html" class="block p-6"> <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">សិស្សសរុប</p>
+                                    <p id="totalStudents" class="text-3xl font-bold text-gray-800 mt-2">5</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                  <!-- Teacher Count Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-200 transition-all duration-300 overflow-hidden">
+                        <a href="/teacher.html" class="block p-6"> <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">គ្រូបង្រៀនសរុប</p>
+                                    <p id="totalTeachers" class="text-3xl font-bold text-gray-800 mt-2">3</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 text-green-600 rounded-xl">
+                                   <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- User Count Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-300 transition-all duration-300 overflow-hidden">
+                        <a href="/User.html" class="block p-6"> <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">អ្នកប្រើប្រាស់សរុប</p>
+                                    <p id="totalUsers" class="text-3xl font-bold text-gray-800 mt-2">5</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 text-purple-500 rounded-xl">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                     <!-- class Count Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-200 transition-all duration-300 overflow-hidden">
+                        <a href="/Class.html" class="block p-6"> <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">ថ្នាក់សិក្សាសរុប</p>
+                                    <p id="totalClasses" class="text-3xl font-bold text-gray-800 mt-2">6</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 text-orange-500 rounded-xl">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    
+                </section>
+<div class="mt-8 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-gray-800">ស្ថិតិ និងលទ្ធផលសិក្សា</h2>
+    <div class="flex items-center gap-2">
+      <label for="yearSelect" class="text-sm font-medium">ជ្រើសរើសឆ្នាំ:</label>
+      <select id="yearSelect" onchange="updateCharts()" class="border rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="2021-2022">ឆ្នាំសិក្សា ២០២១-២០២២</option>
+        <option value="2022-2023">ឆ្នាំសិក្សា ២០២២-២០២៣</option>
+        <option value="2023-2024">ឆ្នាំសិក្សា ២០២៣-២០២៤</option>
+        <option value="2024-2025">ឆ្នាំសិក្សា ២០២៤-២០២៥</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 h-87.5">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="h-87.5">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <div id="summary" class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 text-gray-700 leading-relaxed font-['Kantumruy_Pro']">
+    </div>
+</div>
+    
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+          //  Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const openSidebarBtn = document.getElementById('openSidebar');
+        const closeSidebarBtn = document.getElementById('closeSidebar');
+
+        // Function to toggle sidebar
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Event Listeners
+        if (openSidebarBtn) openSidebarBtn.addEventListener('click', toggleSidebar);
+        if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', toggleSidebar);
+        if (overlay) overlay.addEventListener('click', toggleSidebar);
+
+        // Update Stats Function
+        function updateDashboardStats() {
+            try {
+                const students = JSON.parse(localStorage.getItem('allStudents')) || [];
+                const countElement = document.getElementById('totalStudents');
+                
+                if (countElement) {
+                    // if students is change to khmer 
+                    countElement.innerText = students.length.toLocaleString('km-KH');
+                }
+            } catch (error) {
+                console.error("Error loading stats:", error);
+            }
+        }
+        // button search
+    document.addEventListener('DOMContentLoaded', () => {
+    
+    const searchInput = document.getElementById('searchInput');
+    const searchResult = document.getElementById('searchResult');
+
+
+    const classData = [
+        { room: '506', className: {K: 'ITE-103-K', I: 'ITE-103-I'}, major: {K: 'ព័ត៌មានវិទ្យា', I: 'Information Technology'} },
+        { room: '608', className: {K: 'PUB-201-K', I: 'PUB-201-I'}, major: {K: 'រដ្ឋបាលសាធារណៈ', I: 'Public Administration'} },
+        { room: '704', className: {K: 'POL-305-K', I: 'POL-305-I'}, major: {K: 'វិទ្យាសាស្ត្រនយោបាយ', I: 'Political Science'} }
+    ];
+
+    if (!searchInput || !searchResult) {
+        console.error("រកមិនឃើញទេ!");
+        return;
+    }
+
+  
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        searchResult.innerHTML = ""; 
+
+        if (query === "") {
+            searchResult.classList.add('hidden');
+            return;
+        }
+
+        const matches = classData.filter(c => 
+            c.room.includes(query) || 
+            c.className.K.toLowerCase().includes(query) ||
+            c.className.I.toLowerCase().includes(query)
+        );
+
+        if (matches.length > 0) {
+            matches.forEach(c => {
+                const div = document.createElement('div');
+                // digin style result search
+                div.className = "p-4 hover:bg-blue-100 cursor-pointer border-b border-gray-100 flex justify-between items-center bg-white text-gray-800 shadow-sm";
+                div.innerHTML = `
+                    <div>
+                        <p class="font-bold text-blue-600 uppercase">បន្ទប់ ${c.room}</p>
+                        <p class="text-xs text-gray-500">${c.className.K} - ${c.major.K}</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-gray-300"></i>
+                `;
+                
+                div.onclick = () => {
+                    // change to class detail page
+                    window.location.href = `class.html?search=${encodeURIComponent(c.room)}`;
+                };
+                searchResult.appendChild(div);
+            });
+            searchResult.classList.remove('hidden');
+        } else {
+            searchResult.innerHTML = `<p class="p-4 text-center text-gray-400 text-sm">រកមិនឃើញបន្ទប់រៀនទេ</p>`;
+            searchResult.classList.remove('hidden');
+        }
+    });
+
+    // close search result when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !searchResult.contains(e.target)) {
+            searchResult.classList.add('hidden');
+        }
+    });
+});
+    // of chart
+//  Dashboard Data & Chart Logic
+    const dataByYear = {
+        "2021-2022": {
+            departments: ["អប់រំ", "ច្បាប់", "វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា", "វិទ្យាសាស្ត្រសង្គម"],
+            enrollment: [120, 100, 80, 150],
+            completed: [100, 90, 70, 130],
+            failed: [20, 10, 10, 20],
+            male: [160, 90, 50, 50],
+            female: [100, 50, 50, 50],
+            summary: "នៅឆ្នាំសិក្សា ២០២១–២០២២ មានសិស្សចូលរៀនសរុបចំនួន ៤៥០ នាក់។"
+        },
+        "2022-2023": {
+            departments: ["អប់រំ", "ច្បាប់", "ព័ត៌មានវិទ្យា", "ទេសចរណ៍"],
+            enrollment: [140, 110, 95, 160],
+            completed: [120, 100, 85, 145],
+            failed: [20, 10, 10, 15],
+            male: [180, 100, 60, 60],
+            female: [120, 60, 50, 70],
+            summary: "នៅឆ្នាំសិក្សា ២០២២–២០២៣ ចំនួនសិស្សកើនឡើងដល់ ៥០៥ នាក់។"
+        },
+        "2023-2024": {
+            departments: ["អប់រំ", "ច្បាប់", "វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា", "វិទ្យាសាស្ត្រសង្គម"],
+            enrollment: [160, 130, 110, 180],
+            completed: [140, 120, 100, 165],
+            failed: [20, 10, 10, 15],
+            male: [200, 110, 70, 70],
+            female: [150, 70, 60, 80],
+            summary: "នៅឆ្នាំសិក្សា ២០២៣–២០២៤ សន្ទុះនៃការចុះឈ្មោះរៀនមានការកើនឡើងខ្លាំង។"
+        },
+        "2024-2025": {
+            departments: ["អប់រំ", "ច្បាប់", "វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា", "វិទ្យាសាស្ត្រសង្គម"],
+            enrollment: [190, 150, 130, 210],
+            completed: [175, 140, 120, 195],
+            failed: [15, 10, 10, 15],
+            male: [220, 130, 90, 90],
+            female: [180, 80, 70, 90],
+            summary: "ឆ្នាំ ២០២៤–២០២៥ ជាឆ្នាំដែលមានការចូលរៀនខ្ពស់បំផុត។"
+        }
+    };
+
+    let barChart, pieChart;
+
+    function updateCharts() {
+        const yearSelect = document.getElementById("yearSelect");
+        if (!yearSelect) return;
+
+        const year = yearSelect.value;
+        const data = dataByYear[year];
+
+        const barCtx = document.getElementById("barChart").getContext("2d");
+        const pieCtx = document.getElementById("pieChart").getContext("2d");
+
+        if (barChart) barChart.destroy();
+        if (pieChart) pieChart.destroy();
+
+        // Bar Chart
+        barChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: data.departments,
+                datasets: [
+                    { label: 'ចុះឈ្មោះ', data: data.enrollment, backgroundColor: '#3b82f6', borderRadius: 5 },
+                    { label: 'ជាប់', data: data.completed, backgroundColor: '#10b981', borderRadius: 5 },
+                    { label: 'ធ្លាក់', data: data.failed, backgroundColor: '#ef4444', borderRadius: 5 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: `លទ្ធផលសិក្សា - ${year}`, font: { size: 16, family: 'Kantumruy Pro' } }
+                }
+            }
+        });
+
+        // Pie Chart (Doughnut style as requested earlier)
+        pieChart = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['ប្រុស', 'ស្រី'],
+                datasets: [{
+                    data: [
+                        data.male.reduce((a, b) => a + b, 0),
+                        data.female.reduce((a, b) => a + b, 0)
+                    ],
+                    backgroundColor: ['#3b82f6', '#f472b6']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: `ស្ថិតិភេទ - ${year}`, font: { size: 16, family: 'Kantumruy Pro' } },
+                    legend: { position: 'bottom' },
+                    datalabels: {
+                        formatter: (value, ctx) => {
+                            const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                            return ((value / total) * 100).toFixed(1) + '%';
+                        },
+                        color: '#fff',
+                        font: { weight: 'bold' }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+
+        document.getElementById("summary").innerText = data.summary;
+        const totalEnroll = data.enrollment.reduce((a, b) => a + b, 0);
+        document.getElementById("totalStudents").innerText = totalEnroll.toLocaleString('km-KH');
+    }
+
+    //  Initial Load
+    window.onload = () => {
+        updateCharts();
+    };
+</script>
+    
+</body>
+</html>

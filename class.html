@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Management System</title>
+   <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  
+  
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+  <nav class="bg-blue-300 border-b border-gray-50 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg text-white">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <span class="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 hidden md:block">
+              Rooms of Major
+            </span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-1">
+            <a href="/index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-100 hover:text-blue-600 transition-all font-medium bg-blue-200">
+              <i class="fa-solid fa-house text-sm"></i>
+              <span>Home</span>
+            </a>
+            
+          </div>
+        </div>
+    
+        <div class="flex items-center gap-4 ">
+            <div class="flex bg-gray-100 p-1 rounded-xl border border-gray-200 shadow-inner">
+                    <button id="btnKTrack" onclick="switchTrack('K')" class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-blue-600 shadow-sm">K-Track </button>
+                    <button id="btnITrack" onclick="switchTrack('I')" class="px-4 py-1.5 rounded-lg text-sm font-bold transition-all text-gray-500 hover:text-blue-600">I-Track </button>
+                </div>
+           
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8 ">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2 text-blue-600 text-sm font-bold mb-1 uppercase tracking-widest">
+        </div>
+        <h2 class="text-3xl font-black text-gray-800">បន្ទប់រៀនតាមមុខវិជ្ជា</h2>
+      </div>
+      
+    </div>
+
+    <div class="bg-white shadow-xl shadow-gray-200/50 rounded-2xl overflow-hidden border border-gray-200  ">
+      <div class="table-container ">
+        <table class="w-full text-left">
+            <thead class="bg-blue-600 text-white">
+                <tr>
+                  <th id="thfloor" class="px-6 py-4 text-xs font-bold uppercase">ជាន់</th>
+                  <th id="throom" class=" px-6 py-4 text-xs font-bold uppercase">បន្ទប់</th>
+                  <th id="thClass" class="px-6 py-4 text-xs font-bold uppercase">កូដថ្នាក់ (K)</th>
+                  <th id="thMajor" class="px-6 py-4 text-xs font-bold uppercase">ជំនាញ (K)</th>
+                  <th id="thCollege" class=" px-6 py-4 text-xs font-bold uppercase">មហាវិទ្យាល័យ</th>
+                  <th id="thTrack" class=" px-6 py-4 text-xs font-bold uppercase text-center">វេនសិក្សា</th>
+                </tr>
+           </thead>
+            <tbody id="classTableBody" class="divide-y divide-gray-100 text-sm">
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+// Data and Functions
+        const defaultClasses = [
+            { floor: '05', room: '506', className: {K: 'ITE-103-K', I: 'ITE-103-I'}, major: {K: 'ព័ត៌មានវិទ្យា', I: 'Information Technology'}, college: {K: 'វិទ្យាសាស្រ្តនិងបច្ចេកវិទ្យា', I: 'Science & Technology'} , time: 'Morning' },
+            { floor: '06', room: '608', className: {K: 'PUB-201-K(A)', I: 'PUB-201-I(A)'}, major: {K: 'រដ្ឋបាលសាធារណៈ', I: 'Public Administration'}, college: {K: 'ច្បាប់', I: 'Law'}, time: 'Morning' },
+            { floor: '06', room: '604', className: {K: 'PUB-201-K(B)', I: 'PUB-201-I(B)'}, major: {K: 'រដ្ឋបាលសាធារណៈ', I: 'Public Administration'}, college: {K: 'ច្បាប់', I: 'Law'}, time: 'Morning' },
+            { floor: '09', room: '912', className: {K: 'ITE-203-K(A)', I: 'ITE-203-I(A)'}, major: {K: 'អេឡិចត្រូនិកនិង​ ទូរគមនាគមន៏​​', I: 'Electronics and Telecommunications'}, college: {K: 'វិទ្យាសាស្រ្តនិងបច្ចេកវិទ្យា', I: 'Science & Technology'}, time: 'Evening' },
+            { floor: '08', room: '811', className: {K: 'ITE-203-K(B)', I: 'ITE-203-I(B)'}, major: {K: 'អេឡិចត្រូនិកនិង​ ទូរគមនាគមន៏​', I: 'Electronics and Telecommunications'}, college: {K: 'វិទ្យាសាស្រ្តនិងបច្ចេកវិទ្យា្រ', I: 'Social Sciences '}, time: 'Evening' },
+            { floor: '07', room: '704', className: {K: 'POL-305-K', I: 'POL-305-I'}, major: {K: 'វិទ្យាសាស្ត្រនយោបាយ', I: 'Political Science'}, college: {K: 'វិទ្យាសាស្ត្រសង្គម', I: 'Social Science'}, time: 'Afternoon' }
+        ];
+
+        // Set default Track (K = Khmer)
+        let currentTrack = 'K';
+
+        function switchTrack(track) {
+            currentTrack = track;
+            
+            // Changing button 
+            const btnK = document.getElementById('btnKTrack');
+            const btnI = document.getElementById('btnITrack');
+            
+            if(track === 'K') {
+                btnK.className = "px-4 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-blue-600 shadow-sm";
+                btnI.className = "px-4 py-1.5 rounded-lg text-sm font-bold transition-all text-gray-500 hover:text-blue-600";
+                document.getElementById('thfloor').innerText = "ជាន់";
+                document.getElementById('throom').innerText = "បន្ទប់";
+                document.getElementById('thClass').innerText = "កូដថ្នាក់ (K)";
+                document.getElementById('thMajor').innerText = "ជំនាញ (K)";
+                document.getElementById('thCollege').innerText = "មហាវិទ្យាល័យ";
+                document.getElementById('thTrack').innerText = "វេនសិក្សា";
+            } else {
+                btnI.className = "px-4 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-blue-600 shadow-sm";
+                btnK.className = "px-4 py-1.5 rounded-lg text-sm font-bold transition-all text-gray-500 hover:text-blue-600";
+                document.getElementById('thfloor').innerText = "Floor";
+                document.getElementById('throom').innerText = "Room";
+                document.getElementById('thClass').innerText = "Class Code ";
+                document.getElementById('thMajor').innerText = "Major ";
+                document.getElementById('thCollege').innerText = "College";
+                document.getElementById('thTrack').innerText = "Track ";
+            }
+
+            renderTable();
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('classTableBody');
+            tableBody.innerHTML = "";
+
+            defaultClasses.forEach(c => {
+                tableBody.innerHTML += `
+                    <tr class="hover:bg-blue-100 transition-colors">
+                        <td class="px-6 py-4 font-bold text-gray-400">${c.floor}</td>
+                        <td class="px-6 py-4 font-bold text-gray-700">${c.room}</td>
+                        <td class="px-6 py-4 font-bold text-blue-600">${c.className[currentTrack]}</td>
+                        <td class="px-6 py-4 font-medium">${c.major[currentTrack]}</td>
+                        <td class="px-6 py-4 text-gray-600">${c.college[currentTrack]}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">${c.time}</span>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+        
+
+        // Initial render
+        window.onload = renderTable;
+    </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Management System</title>
+   <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  
+  <style>
+    body { font-family: 'Kantumruy Pro', 'Siemreap', sans-serif; }
+    .table-container { height: calc(100vh - 280px); overflow-y: auto; }
+    /* បន្ថែមស្ទីលសម្រាប់ប៊ូតុង Menu */
+    .nav-link { 
+      @apply flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 font-medium;
+    }
+    .nav-link.active { @apply bg-blue-600 text-white hover:bg-blue-700; }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg text-white">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <span class="text-xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-indigo-600 hidden md:block">
+              Teacher MS
+            </span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-1">
+            <a href="/index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium bg-blue-200">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+            <a href="/User.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>អ្នកប្រើប្រាស់</span>
+            </a>
+            
+             <a href="/List_student.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-list-check text-sm"></i>
+               <span>បញ្ជីឈ្មោះសិស្ស</span>
+             </a>
+          </div>
+
+        </div>
+        
+        <div class="flex items-center gap-4 ">
+            <div class="flex bg-gray-100 p-1 rounded-xl border border-gray-200">
+                <button onclick="changeTrak('all')" id="btn-all" class="trak-btn px-4 py-1.5 rounded-lg bg-white shadow-sm text-blue-600 font-bold text-xs transition-all">ទាំងអស់</button>
+                <button onclick="changeTrak('I-trak')" id="btn-itrak" class="trak-btn px-4 py-1.5 rounded-lg text-gray-500 font-medium text-xs transition-all">I-trak</button>
+                <button onclick="changeTrak('K-trak')" id="btn-ktrak" class="trak-btn px-4 py-1.5 rounded-lg text-gray-500 font-medium text-xs transition-all">K-trak</button>
+            </div>
+           
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2 text-blue-600 text-sm font-bold mb-1 uppercase tracking-widest">
+            <span class="w-8 h-[2px] bg-blue-600"></span> Management System
+        </div>
+        <h2 class="text-3xl font-black text-gray-800">បញ្ជីឈ្មោះគ្រូបង្រៀន</h2>
+      </div>
+      
+      <div class="relative group">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fa-solid fa-magnifying-glass text-gray-400 group-focus-within:text-blue-500 transition-colors"></i>
+        </div>
+        <input id="searchInput" type="text" placeholder="ស្វែងរកតាមឈ្មោះ ឬ ជំនាញ..." 
+          class="block w-full md:w-80 pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none shadow-sm transition-all" />
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl shadow-gray-200/50 rounded-2xl overflow-hidden border border-gray-200">
+      <div class="table-container">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-blue-500 sticky top-0 z-10 border-b border-gray-200">
+            <tr>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ID</th>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ឈ្មោះគ្រូ</th>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ភេទ</th>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ជំនាញ</th>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ម៉ោងបង្រៀន</th>
+              <th class="px-6 py-4 text-xs font-bold text-gray-200 uppercase tracking-wider">ប្រភេទ Trak</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody" class="divide-y divide-gray-100 bg-white">
+            </tbody>
+        </table>
+        
+        <div id="noData" class="hidden py-20 text-center">
+          <i class="fa-solid fa-folder-open text-5xl text-gray-200 mb-4"></i>
+          <p class="text-gray-400 font-medium">រកមិនឃើញទិន្នន័យឡើយ!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const teachers = [
+      { id: '1001', name: {kh: 'សុខុន តុលា', en: 'Sokhun Tola'}, gender: {kh: 'ប្រុស', en: 'Male'}, profession: {kh: 'សរសេរកម្មវិធី C', en: 'C Programming'}, hour: '8:00PM - 11:15PM', trak: 'I-trak' },
+      { id: '1002', name: {kh: 'ឡាយ គីមឡុង', en: 'Lay Kimlong'}, gender: {kh: 'ប្រុស', en: 'Male'}, profession: {kh: 'គីមីវិទ្យា', en: 'Chemistry'}, hour: '8:00PM - 11:15PM', trak: 'K-trak' },
+      { id: '1003', name: {kh: 'គីម ស្រីលី', en: 'Kim SreyLy'}, gender: {kh: 'ស្រី', en: 'Female'}, profession: {kh: 'ភាសាអង់គ្លេស', en: 'English'}, hour: '8:00PM - 11:15PM', trak: 'I-trak' }
+    ];
+
+    let currentTrak = 'all';
+    const tableBody = document.getElementById('teacherTableBody');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderTable() {
+      const keyword = searchInput.value.toLowerCase().trim();
+      tableBody.innerHTML = '';
+
+      const filtered = teachers.filter(t => {
+        const matchesTrak = (currentTrak === 'all' || t.trak === currentTrak);
+        return matchesTrak && (t.name.kh.includes(keyword) || t.name.en.toLowerCase().includes(keyword) || t.profession.kh.includes(keyword));
+      });
+
+      if (filtered.length === 0) {
+        document.getElementById('noData').classList.remove('hidden');
+      } else {
+        document.getElementById('noData').classList.add('hidden');
+        filtered.forEach(t => {
+          const lang = (currentTrak === 'I-trak') ? 'en' : 'kh';
+          const trakBadge = t.trak === 'I-trak' ? 'bg-blue-50 text-blue-600 border-blue-100' : 'bg-orange-50 text-orange-600 border-orange-100';
+
+          tableBody.innerHTML += `
+            <tr class="hover:bg-blue-100 transition-all">
+              <td class="px-6 py-4 text-sm font-medium text-gray-400">#${t.id}</td>
+              <td class="px-6 py-4 text-sm font-bold text-gray-800">${t.name[lang]}</td>
+              <td class="px-6 py-4 text-sm text-gray-600">${t.gender[lang]}</td>
+              <td class="px-6 py-4">
+                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium border border-gray-200">${t.profession[lang]}</span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600"><i class="fa-regular fa-clock mr-2 text-blue-400"></i>${t.hour}</td>
+              <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${trakBadge}">${t.trak}</span></td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    function changeTrak(trak) {
+      currentTrak = trak;
+      document.querySelectorAll('.trak-btn').forEach(btn => btn.className = 'trak-btn px-4 py-1.5 rounded-lg text-gray-500 font-medium text-xs transition-all');
+      const activeBtn = document.getElementById(trak === 'all' ? 'btn-all' : (trak === 'I-trak' ? 'btn-itrak' : 'btn-ktrak'));
+      activeBtn.className = 'trak-btn px-4 py-1.5 rounded-lg bg-white shadow-sm text-blue-600 font-bold text-xs transition-all';
+      renderTable();
+    }
+
+    searchInput.addEventListener('input', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students List</title>
+     <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Kantumruy Pro', 'Siemreap', sans-serif; }
+        .table-container { height: calc(100vh - 280px); overflow-y: auto; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-slate-800">
+
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-blue-600 p-2 rounded-lg shadow-lg shadow-blue-200">
+                           <i class="fa-solid fa-user-graduate w-5 text-center text-white"></i>
+                        </div>
+                        <span class="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 hidden md:block">
+                            Student MS
+                        </span>
+                    </div>
+
+                    <div class="hidden lg:flex items-center gap-1">
+            <a href="/index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium bg-blue-200">
+              <i class="fa-solid fa-house text-sm"></i>
+              <span>Home</span>
+            </a>
+            <a href="/User.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>អ្នកប្រើប្រាស់</span>
+            </a>
+            <a href="/teacher.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all font-medium">
+              <i class="fa-solid fa-chalkboard-user text-sm"></i>
+              <span>គ្រូបង្រៀន</span>
+            </a>
+             
+          </div>
+                </div>
+                
+                <div class="inline-flex p-1 bg-gray-200 rounded-xl border border-gray-300">
+                <button class="filter-btn px-6 py-2 rounded-lg bg-white shadow-sm text-blue-600 font-bold transition-all">ទាំងអស់</button>
+                <button class="filter-btn px-6 py-2 rounded-lg hover:bg-white/50 transition-all text-slate-600">I-trak</button>
+                <button class="filter-btn px-6 py-2 rounded-lg hover:bg-white/50 transition-all text-slate-600">K-trak</button>
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto py-10 px-4">
+        
+        <div class="mb-8 border-b border-slate-200 pb-6 flex items-center gap-3">
+            <div class="w-2 h-8 bg-blue-600 rounded-full"></div>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight">បញ្ជីឈ្មោះសិស្សសរុប</h1>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+           
+
+            <div class="relative flex-grow md:max-w-md">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                </div>
+                <input type="text" id="searchInput" placeholder="ស្វែងរកឈ្មោះ ឬ ID..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 outline-none transition-all shadow-sm">
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-left">
+                    <thead class="bg-blue-400 border-b border-slate-200">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ID</th>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ឈ្មោះ (Name)</th>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ភេទ (Gender)</th>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">មហាវិទ្យាល័យ (College)</th>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ជំនាញ (Major)</th>
+                            <th class="px-6 py-4 text-xs font-bold text-white uppercase tracking-wider">ប្រភេទ (Trak)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div id="noData" class="hidden py-20 text-center">
+                <i class="fa-solid fa-box-open text-5xl text-slate-200 mb-4"></i>
+                <p class="text-slate-400 font-medium">រកមិនឃើញទិន្នន័យឡើយ!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const students = [
+            { id: '101', name: { kh: 'សាន វិច្ឆិកា', en: 'San Vichetka' }, gender: { kh: 'ប្រុស', en: 'Male' }, collage: { kh: 'វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា', en: 'Science & Tech' }, major: { kh: 'ព័ត៌មានវិទ្យា', en: 'IT' }, trak: 'I-trak' },
+            { id: '102', name: { kh: 'ម៉ៅ សុខា', en: 'Mao Sokha' }, gender: { kh: 'ស្រី', en: 'Female' }, collage: { kh: 'សិល្បៈ និងឌីហ្សាញ', en: 'Arts & Design' }, major: { kh: 'ស្ថាបត្យកម្ម', en: 'Architecture' }, trak: 'K-trak' },
+            { id: '103', name: { kh: 'ចាន់ តុលា', en: 'Chan Tola' }, gender: { kh: 'ប្រុស', en: 'Male' }, collage: { kh: 'វិស្វកម្ម', en: 'Engineering' }, major: { kh: 'សំណង់ស៊ីវិល', en: 'Civil Engineering' }, trak: 'I-trak' },
+            { id: '104', name: { kh: 'លី ម៉ារីណា', en: 'Ly Marina' }, gender: { kh: 'ស្រី', en: 'Female' }, collage: { kh: 'ពាណិជ្ជកម្ម', en: 'Business' }, major: { kh: 'គណនេយ្យ', en: 'Accounting' }, trak: 'K-trak' }
+        ];
+
+        const tableBody = document.getElementById('studentTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const noData = document.getElementById('noData');
+        let currentFilter = 'ទាំងអស់';
+
+        function renderTable() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            tableBody.innerHTML = ''; 
+
+            const filteredList = students.filter(student => {
+                const matchesFilter = (currentFilter === 'ទាំងអស់' || student.trak === currentFilter);
+                const matchesSearch = student.name.kh.includes(searchTerm) || 
+                                     student.name.en.toLowerCase().includes(searchTerm) || 
+                                     student.id.includes(searchTerm);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filteredList.length === 0) {
+                noData.classList.remove('hidden');
+            } else {
+                noData.classList.add('hidden');
+                filteredList.forEach(student => {
+                    const lang = (currentFilter === 'I-trak') ? 'en' : 'kh';
+                    const trakStyle = student.trak === 'I-trak' 
+                        ? 'bg-blue-50 text-blue-600 border-blue-100' 
+                        : 'bg-orange-50 text-orange-600 border-orange-100';
+
+                    const row = `
+                        <tr class="hover:bg-blue-100 transition-colors">
+                            <td class="px-6 py-4 text-sm font-medium text-slate-400">#${student.id}</td>
+                            <td class="px-6 py-4 text-sm font-bold text-slate-800">${student.name[lang]}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">${student.gender[lang]}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">${student.collage[lang]}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">
+                                <span class="px-2 py-1 bg-slate-100 rounded text-xs font-medium border border-slate-200">${student.major[lang]}</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-bold">
+                                <span class="px-3 py-1 rounded-full text-xs border ${trakStyle}">${student.trak}</span>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+
+        searchInput.addEventListener('input', renderTable);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'shadow-sm', 'text-blue-600', 'font-bold');
+                    b.classList.add('text-slate-600');
+                });
+                this.classList.add('bg-white', 'shadow-sm', 'text-blue-600', 'font-bold');
+                this.classList.remove('text-slate-600');
+
+                currentFilter = this.innerText;
+                renderTable();
+            });
+        });
+
+        renderTable();
+
+        
+    </script>
+</body>
+</html>

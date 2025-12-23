@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>បញ្ជីសិស្សសរុប</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-10 font-['Kantumruy_Pro']">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-sm p-8 border border-gray-100">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="font-['Koulen'] text-3xl text-blue-900">បញ្ជីឈ្មោះសិស្សសរុប</h2>
+            <a href="add-student.html" class="bg-blue-600 text-white px-6 py-3 rounded-2xl hover:bg-blue-700 transition shadow-md shadow-blue-200">
+                <i class="fa-solid fa-user-plus mr-2"></i> ចុះឈ្មោះសិស្សថ្មី
+            </a>
+        </div>
+
+        <table class="w-full text-left">
+            <thead class="bg-blue-50 text-blue-700 font-['Koulen'] uppercase text-sm">
+                <tr>
+                    <th class="p-4 rounded-l-2xl">ឈ្មោះ</th>
+                    <th class="p-4">ភេទ</th>
+                    <th class="p-4">ថ្នាក់</th>
+                    <th class="p-4">លេខទូរស័ព្ទ</th>
+                    <th class="p-4 rounded-r-2xl">សកម្មភាព</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        function loadStudents() {
+            const students = JSON.parse(localStorage.getItem('allStudents')) || [];
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+
+            students.forEach(s => {
+                tbody.innerHTML += `
+                    <tr class="border-b border-gray-50 hover:bg-gray-50 transition">
+                        <td class="p-4 font-semibold text-gray-700">${s.name}</td>
+                        <td class="p-4 text-gray-600">${s.gender}</td>
+                        <td class="p-4 text-gray-600">${s.class}</td>
+                        <td class="p-4 text-gray-600">${s.phone}</td>
+                        <td class="p-4">
+                            <button onclick="deleteStudent(${s.id})" class="text-red-500 hover:text-red-700"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function deleteStudent(id) {
+            let students = JSON.parse(localStorage.getItem('allStudents'));
+            students = students.filter(s => s.id !== id);
+            localStorage.setItem('allStudents', JSON.stringify(students));
+            loadStudents();
+        }
+
+        loadStudents();
+    </script>
+</body>
+</html>

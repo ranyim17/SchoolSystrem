@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Schedule - Mobile Ready</title>
+     <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --dark-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-color: #f4f7f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Kdam Thmor Pro", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* បន្ថែមរចនាប័ទ្មសម្រាប់ប៊ូតុង Home */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .home-link {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--dark-color); font-size: 1.5rem; margin-bottom: 5px; }
+        .track-info { color: var(--accent-color); font-weight: bold; font-size: 0.9rem; margin: 0; }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            background-color: white;
+            transition: 0.3s;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .table-wrapper { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #eee; }
+        .table-container { display: none; animation: slideUp 0.4s ease-out; }
+        .table-container.active { display: block; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { background-color: var(--dark-color); color: white; padding: 12px 8px; font-size: 13px; border: 1px solid #444; }
+        td { padding: 12px 8px; border: 1px solid #eee; text-align: center; font-size: 13px; }
+        tr:nth-child(even) td { background-color: #fcfcfc; }
+
+        .shift-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #e1f0fa;
+            color: var(--primary-color);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (min-width: 768px) {
+            .controls { flex-direction: row; justify-content: space-between; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <a href="index.html" class="home-link">
+            <i class="fas fa-home"></i>
+            <span id="home-text">Home </span>
+        </a>
+        <div class="btn-group">
+            <button id="btn-km" onclick="setLanguage('km')" class="active">ខ្មែរ</button>
+            <button id="btn-en" onclick="setLanguage('en')">English</button>
+        </div>
+    </div>
+
+    <div class="header-section">
+        <h1 id="main-title">កាលវិភាគសិក្សា</h1>
+        <p class="track-info">K-Trak & I-Trak Students</p>
+    </div>
+
+    <div class="controls">
+        <div class="btn-group" style="width: 100%;">
+            <button id="btn-morning" onclick="setShift('morning')" class="active">ព្រឹក(Morning)</button>
+            <button id="btn-afternoon" onclick="setShift('afternoon')">រសៀល(Afternoon)</button>
+            <button id="btn-night" onclick="setShift('night')">ល្ងាច(Evening)</button>
+        </div>
+    </div>
+
+    <div id="morning-section" class="table-container active">
+        <div id="morning-label" class="shift-badge">វេនព្រឹក</div>
+        <div class="table-wrapper"><table id="morning-table"></table></div>
+    </div>
+
+    <div id="afternoon-section" class="table-container">
+        <div id="afternoon-label" class="shift-badge">វេនរសៀល</div>
+        <div class="table-wrapper"><table id="afternoon-table"></table></div>
+    </div>
+
+    <div id="night-section" class="table-container">
+        <div id="night-label" class="shift-badge">វេនយប់</div>
+        <div class="table-wrapper"><table id="night-table"></table></div>
+    </div>
+</div>
+
+<script>
+    let currentLang = 'km';
+    let currentShift = 'morning';
+
+    const translations = {
+        km: {
+            home: "ទំព័រដើម",
+            mainTitle: "កាលវិភាគសិក្សាប្រចាំសប្ដាហ៍",
+            shifts: { morning: "វេនព្រឹក (Morning)", afternoon: "វេនរសៀល (Afternoon)", night: "វេនយប់ (Night)" },
+            days: ["ថ្ងៃ/ម៉ោង", "ច័ន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ"],
+            rooms: ["បន្ទប់ ៥០១", "បន្ទប់ ៩១០", "បន្ទប់ សន្និសិទ", "បន្ទប់ ៨១២", "បន្ទប់ ៥០៧"],
+            times: { morning: "8:00-11:15", afternoon: "2:00-5:15", night: "5:30-8:45" }
+        },
+        en: {
+            home: "Home",
+            mainTitle: "Weekly Class Schedule",
+            shifts: { morning: "Morning Shift", afternoon: "Afternoon Shift", night: "Night Shift" },
+            days: ["Day/Time", "Mon", "Tue", "Wed", "Thu", "Fri"],
+            rooms: ["Room 501", "Room 910", "Conference", "Room 812", "Room 507"],
+            times: { morning: "8:00-11:15", afternoon: "2:00-5:15", night: "5:30-8:45" }
+        }
+    };
+
+    const courses = {
+        morning: [
+            ["ITE101k", "ENG001k", "FIN2001k", "PHL105k", "KHM140k"],
+            ["RES201k", "HIS101k", "POL101k", "ITE102k", "ENK002k"],
+            ["ITE105k", "LAW101k", "BUS202k", "ACC101k", "INT101k"],
+            ["GEO101k", "MED202k", "COM240k", "WMN201k", "ENG003"],
+            ["ECN201k", "IBS309k", "HRM302k", "PUB201k", "ITE103k"]
+        ],
+        afternoon: [
+            ["GEO101k", "MED202k", "COM240k", "WMN201k", "ENG003"],
+            ["ECN201k", "IBS309k", "HRM302k", "PUB201k", "ITE103k"],
+            ["ITE101k", "ENG001k", "FIN2001k", "PHL105k", "KHM140k"],
+            ["GEO101k", "MED202k", "COM240k", "WMN201k", "ENG003"],
+            ["ITE105k", "LAW101k", "BUS202k", "ACC101k", "INT101k"]
+        ],
+        night: [
+            ["GEO101k", "MED202k", "COM240k", "WMN201k", "ENG003"],
+            ["ECN201k", "IBS309k", "HRM302k", "PUB201k", "ITE103k"],
+            ["ITE101k", "ENG001k", "FIN2001k", "PHL105k", "KHM140k"],
+            ["GEO101k", "MED202k", "COM240k", "WMN201k", "ENG003"],
+            ["ITE105k", "LAW101k", "BUS202k", "ACC101k", "INT101k"]
+        ]
+    };
+
+    function updateDisplay() {
+        const langData = translations[currentLang];
+        document.getElementById('home-text').innerText = langData.home;
+        document.getElementById('main-title').innerText = langData.mainTitle;
+        document.getElementById('morning-label').innerText = langData.shifts.morning;
+        document.getElementById('afternoon-label').innerText = langData.shifts.afternoon;
+        document.getElementById('night-label').innerText = langData.shifts.night;
+
+        ['morning', 'afternoon', 'night'].forEach(shift => {
+            const table = document.getElementById(`${shift}-table`);
+            let html = `<thead><tr><th>${langData.days[0]}</th>`;
+            for(let i=1; i<=5; i++) {
+                html += `<th>${langData.days[i]}<br><small>${langData.times[shift]}</small></th>`;
+            }
+            html += `</tr></thead><tbody>`;
+
+            courses[shift].forEach((row, rowIndex) => {
+                html += `<tr><td style="font-weight:bold; background:#f4f7f6;">${langData.rooms[rowIndex]}</td>`;
+                row.forEach(cell => html += `<td>${cell}</td>`);
+                html += `</tr>`;
+            });
+            html += `</tbody>`;
+            table.innerHTML = html;
+        });
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.getElementById('btn-km').classList.toggle('active', lang === 'km');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        updateDisplay();
+    }
+
+    function setShift(shift) {
+        currentShift = shift;
+        document.getElementById('btn-morning').classList.toggle('active', shift === 'morning');
+        document.getElementById('btn-afternoon').classList.toggle('active', shift === 'afternoon');
+        document.getElementById('btn-night').classList.toggle('active', shift === 'night');
+        
+        document.querySelectorAll('.table-container').forEach(el => el.classList.remove('active'));
+        document.getElementById(`${shift}-section`).classList.add('active');
+    }
+
+    updateDisplay();
+</script>
+
+</body>
+</html>

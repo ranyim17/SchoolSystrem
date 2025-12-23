@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Information - Mobile Friendly</title>
+    <link rel="stylesheet" href="/src/css/output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #3498db;
+            --dark: #023483;
+            --danger: #e74c3c;
+            --bg: #f4f7f6;
+            --row-even: #d3e9ec; 
+            --row-hover: #bcdbfe; 
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Kdam Thmor Pro", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: white;
+            color: var(--dark);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background-color: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+
+        h1 { color: var(--dark); font-size: 1.6rem; margin: 15px 0; }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 8px 25px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.4);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px; /* បន្ថយទំហំតូចជាងមុនដោយសារអស់១ជួរ */
+        }
+
+        th {
+            background-color: var(--dark);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+            font-size: 14px;
+            color: #444;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--row-even); }
+        tbody tr:hover { background-color: var(--row-hover); }
+
+        .holiday-list { margin: 0; padding: 0; list-style: none; line-height: 1.8; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.3rem; }
+            td, th { padding: 12px 10px; }
+            .nav-header { flex-direction: row; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="nav-header">
+            <a href="index.html" class="home-btn">
+                <i class="fas fa-home"></i>
+                <span id="home-text">Home</span>
+            </a>
+            
+            <div class="controls">
+                <button id="btn-km" class="lang-btn active" onclick="setLang('km')">ខ្មែរ</button>
+                <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+
+        <h1 id="title">ព័ត៌មានសិក្សា</h1>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th id="th-title">ចំណងជើង</th>
+                    <th id="th-date">កាលបរិច្ឆេទ</th>
+                    </tr>
+            </thead>
+            <tbody id="table-body">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const content = {
+        km: {
+            homeText: "ទំព័រដើម",
+            title: "ព័ត៌មានសិក្សា",
+            headers: ["ចំណងជើង", "កាលបរិច្ឆេទ"],
+            data: [
+                { label: "ថ្ងៃចុះឈ្មោះចូលរៀន", date: "ថ្ងៃទី ២១ ខែតុលា ឆ្នាំ ២០២៥" },
+                { label: "ថ្ងៃចូលរៀន", date: "ថ្ងៃទី ០១ ខែវិច្ឆិកា ឆ្នាំ ២០២៥" },
+                { label: "ការប្រឡងពាក់កណ្ដាលវគ្គ", date: "ថ្ងៃទី ១២-១៥ ខែធ្នូ ឆ្នាំ ២០២៥" },
+                { label: "ការប្រឡងបញ្ចប់វគ្គ", date: "ថ្ងៃទី ២-៥ ខែមករា ឆ្នាំ ២០២៦" },
+                { 
+                    label: "ថ្ងៃឈប់សម្រាក", 
+                    date: `<ul class="holiday-list">
+                            <li>• ថ្ងៃជ័យជម្នះលើរបបប្រល័យពូជសាសន៍ (៧ មករា)</li>
+                            <li>• ពិធីបុណ្យចូលឆ្នាំខ្មែរ (១៣-១៦ មេសា)</li>
+                            <li>• ថ្ងៃបុណ្យឯករាជ្យជាតិ (៩ វិច្ឆិកា)</li>
+                        </ul>` 
+                }
+            ]
+        },
+        en: {
+            homeText: "Home",
+            title: "Academic Information",
+            headers: ["Title", "Date"],
+            data: [
+                { label: "Register for class", date: "October 21, 2025" },
+                { label: "School Reopening", date: "November 01, 2025" },
+                { label: "Mid-term Examination", date: "December 12-15, 2025" },
+                { label: "Final Examination", date: "January 02-05, 2026" },
+                { 
+                    label: "Public Holidays", 
+                    date: `<ul class="holiday-list">
+                            <li>• Victory Day (Jan 7)</li>
+                            <li>• Khmer New Year (Apr 13-16)</li>
+                            <li>• Independence Day (Nov 9)</li>
+                        </ul>` 
+                }
+            ]
+        }
+    };
+
+    function setLang(lang) {
+        document.getElementById('btn-km').classList.toggle('active', lang === 'km');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        const current = content[lang];
+        
+        document.getElementById('home-text').innerText = current.homeText;
+        document.getElementById('title').innerText = current.title;
+        document.getElementById('th-title').innerText = current.headers[0];
+        document.getElementById('th-date').innerText = current.headers[1];
+
+        const tbody = document.getElementById('table-body');
+        let html = "";
+        
+        current.data.forEach(item => {
+            html += `
+                <tr>
+                    <td style="font-weight:bold; color: #2c3e50;">${item.label}</td>
+                    <td>${item.date}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    setLang('km');
+</script>
+
+</body>
+</html>

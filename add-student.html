@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="/src/css/output.css">
+    <!--Google font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Kdam+Thmor+Pro&family=Koulen&family=Lexend:wght@100..900&family=Outfit:wght@100..900&family=Preahvihear&display=swap" rel="stylesheet">
+    <!-- link cdn Icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+<body class="bg-gray-50 font-['Kantumruy_Pro']">
+    <!-- header -->
+<div class=" fixed p-4 top-0 left-0 w-full bg-white shadow-md z-50 h-16 flex items-center px-6">
+        <img  class="w-[50px] h-[50px]" src="/images/logoUC.png" alt="University Logo">
+        <h1 class="text-xl font-bold text-blue-600">The University of Cambodia</h1>
+    </div>
+<div class="w-full bg-gray-100 min-h-screen pt-20 pb-10">
+<div class="top-nav border-b border-gray-200 bg-white/80 backdrop-blur-md sticky top-0 z-30 w-full">
+    <div class="flex items-center justify-between px-6 h-16">
+        
+        <a href="index.html" class="flex items-center gap-2 px-4 py-2 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all duration-200 group">
+            <i class="fas fa-home text-lg group-hover:scale-110 transition-transform"></i>
+            <span id="home-text" class="font-koulen font-medium tracking-wide">Home</span>
+        </a>
+
+        <div class="flex items-center gap-4 text-gray-500 text-sm italic">
+            <span id="current-date"></span>
+        </div>
+        
+    </div>
+</div>
+    <div class=" max-w-2xl mx-auto mt-10 p-8 bg-white rounded-3xl shadow-xl border border-blue-100 w-full  mt-24 ">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="font-['Koulen'] text-3xl text-blue-700">ចុះឈ្មោះសិស្សថ្មី</h2>
+            <a href="/All_students.html" class="bg-blue-100 text-blue-600 px-4 py-2 rounded-xl hover:bg-blue-200 transition">
+                <i class="fa-solid fa-table-list mr-2"></i> មើលបញ្ជីសិស្សសរុប
+            </a>
+        </div>
+
+        <form id="studentForm" class="space-y-6">
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-600 mb-2">ឈ្មោះពេញ</label>
+                    <input type="text" id="name" required class="w-full p-3 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-2">ភេទ</label>
+                    <select id="gender" class="w-full p-3 border border-gray-200 rounded-2xl outline-none">
+                        <option value="ប្រុស">ប្រុស</option>
+                        <option value="ស្រី">ស្រី</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-600 mb-2">ថ្នាក់រៀន</label>
+                    <input type="text" id="class" required class="w-full p-3 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-2">លេខទូរស័ព្ទ</label>
+                    <input type="tel" id="phone" required class="w-full p-3 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-['Koulen'] text-xl py-4 rounded-2xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition">
+                រក្សាទុកទិន្នន័យសិស្ស
+            </button>
+        </form>
+    </div>
+    
+</div>
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const student = {
+                name: document.getElementById('name').value,
+                gender: document.getElementById('gender').value,
+                class: document.getElementById('class').value,
+                phone: document.getElementById('phone').value,
+                id: Date.now()
+            };
+
+            //  LocalStorage
+            let students = JSON.parse(localStorage.getItem('allStudents')) || [];
+            students.push(student);
+            localStorage.setItem('allStudents', JSON.stringify(students));
+
+            alert('ចុះឈ្មោះជោគជ័យ!');
+            window.location.href = 'All_students.html'; // ពេលចុច Save រួចវាលោតទៅ Page បញ្ជីសិស្សតែម្តង
+        });
+   //   add student count to dashboard
+    function updateDashboardStats() {
+        // ១. ទាញទិន្នន័យសិស្សពី localStorage (ដែលបាន Save ពី Page ចុះឈ្មោះ)
+        const students = JSON.parse(localStorage.getItem('allStudents')) || [];
+
+        // ២. រាប់ចំនួនសិស្សដែលមានក្នុង Array
+        const totalCount = students.length;
+
+        // ៣. បង្ហាញចំនួនលេខទៅលើ Dashboard
+        const countElement = document.getElementById('totalStudentCount');
+        
+        if (countElement) {
+            countElement.innerText = totalCount.toLocaleString('km-KH'); // បង្ហាញជាលេខខ្មែរ ឬទម្រង់ស្អាត
+        }
+    }
+
+    // ឱ្យវាដើរភ្លាមៗពេលបើក Page index.html
+    window.onload = updateDashboardStats;
+
+    </script>
+</body>
+</html>
